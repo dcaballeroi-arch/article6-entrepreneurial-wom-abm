@@ -1,0 +1,555 @@
+{
+  "schema_version": "article6.m4.python/1",
+  "model_version": "0.5.0",
+  "specification_version": "0.1",
+  "execution_mode": "M1_M4_integrated_single_run",
+  "service": {
+    "schema_version": "article6.m3.python/1",
+    "model_version": "0.4.0",
+    "specification_version": "0.1",
+    "execution_mode": "M3_verification_fixed_social_inputs",
+    "commercial": {
+      "schema_version": "article6.m2.python/1",
+      "model_version": "0.3.0",
+      "specification_version": "0.1",
+      "scenario_id": "baseline_M2",
+      "m1": {
+        "schema_version": "article6.m1.python/1",
+        "module_version": "0.2.0",
+        "specification_version": "0.1",
+        "engine": "python",
+        "rng": "PCG64",
+        "profile_id": "P1",
+        "replication_id": 1,
+        "seed_overrides": {},
+        "parameters": {
+          "population-size": 500,
+          "community-count": 5,
+          "contacts-per-community": 8,
+          "horizon-months": 60,
+          "p-within": 0.06,
+          "p-between": 0.003,
+          "individual-trust-min": 0.3,
+          "individual-trust-max": 0.7,
+          "tie-trust-min": 0.3,
+          "tie-trust-max": 0.9,
+          "need-min": 0.0,
+          "need-max": 1.0,
+          "fit-min": 0.0,
+          "fit-max": 1.0,
+          "normalized-price": 0.4,
+          "price-burden-offset": 0.5,
+          "initial-reputation": 0.5,
+          "monthly-hours": 40.0,
+          "product-quality": 0.8,
+          "product-complexity": 0.5,
+          "commercial-pressure": 0.5,
+          "low-capability": 0.3,
+          "high-capability": 0.8
+        }
+      },
+      "m2_parameters": {
+        "contact_hours_base": {
+          "value": 0.25,
+          "unit": "hours",
+          "domain": "nonnegative",
+          "mechanism": "Numerator of contact cost",
+          "source": "Specification v0.1 \u00a76.1",
+          "rationale": "Illustrative model assumption; not empirically calibrated"
+        },
+        "skill_time_offset": {
+          "value": 0.5,
+          "unit": "normalized",
+          "domain": "positive",
+          "mechanism": "Denominator offset for contact and follow-up",
+          "source": "Specification v0.1 \u00a76.1",
+          "rationale": "Illustrative model assumption; not empirically calibrated"
+        },
+        "diagnosis_hours": {
+          "value": 0.5,
+          "unit": "hours",
+          "domain": "nonnegative",
+          "mechanism": "Cost after a successful conversation",
+          "source": "Specification v0.1 \u00a76.1",
+          "rationale": "Illustrative model assumption; not empirically calibrated"
+        },
+        "offer_hours": {
+          "value": 0.25,
+          "unit": "hours",
+          "domain": "nonnegative",
+          "mechanism": "Offer and purchase decision cost",
+          "source": "Specification v0.1 \u00a76.1",
+          "rationale": "Illustrative model assumption; not empirically calibrated"
+        },
+        "delivery_hours": {
+          "value": 1.0,
+          "unit": "hours",
+          "domain": "nonnegative",
+          "mechanism": "Capacity reserved before an offer",
+          "source": "Specification v0.1 \u00a76.1",
+          "rationale": "Illustrative model assumption; not empirically calibrated"
+        },
+        "followup_hours_base": {
+          "value": 0.25,
+          "unit": "hours",
+          "domain": "nonnegative",
+          "mechanism": "Accounting interface for prior service phase",
+          "source": "Specification v0.1 \u00a76.1",
+          "rationale": "Illustrative model assumption; not empirically calibrated"
+        },
+        "recovery_hours": {
+          "value": 0.5,
+          "unit": "hours",
+          "domain": "nonnegative",
+          "mechanism": "Accounting interface for prior service phase",
+          "source": "Specification v0.1 \u00a76.1",
+          "rationale": "Illustrative model assumption; not empirically calibrated"
+        },
+        "conversation_intercept": {
+          "value": -1.0,
+          "unit": "logit",
+          "domain": "finite",
+          "mechanism": "Conversation baseline",
+          "source": "Specification v0.1 \u00a76.2",
+          "rationale": "Illustrative model assumption; not empirically calibrated"
+        },
+        "conversation_skills": {
+          "value": 1.2,
+          "unit": "logit",
+          "domain": "nonnegative",
+          "mechanism": "Skills coefficient",
+          "source": "Specification v0.1 \u00a76.2",
+          "rationale": "Illustrative model assumption; not empirically calibrated"
+        },
+        "conversation_trust": {
+          "value": 0.8,
+          "unit": "logit",
+          "domain": "nonnegative",
+          "mechanism": "Trust coefficient",
+          "source": "Specification v0.1 \u00a76.2",
+          "rationale": "Illustrative model assumption; not empirically calibrated"
+        },
+        "conversation_reputation": {
+          "value": 0.6,
+          "unit": "logit",
+          "domain": "nonnegative",
+          "mechanism": "Reputation coefficient",
+          "source": "Specification v0.1 \u00a76.2",
+          "rationale": "Illustrative model assumption; not empirically calibrated"
+        },
+        "conversation_fatigue": {
+          "value": 0.3,
+          "unit": "logit",
+          "domain": "nonnegative",
+          "mechanism": "Previous-contact penalty; zero disables fatigue",
+          "source": "Specification v0.1 \u00a76.2",
+          "rationale": "Illustrative model assumption; not empirically calibrated"
+        },
+        "fatigue_cap": {
+          "value": 5,
+          "unit": "attempts",
+          "domain": "integer_nonnegative",
+          "mechanism": "Maximum fatigue argument",
+          "source": "Specification v0.1 \u00a76.2",
+          "rationale": "Illustrative model assumption; not empirically calibrated"
+        },
+        "diagnosis_floor": {
+          "value": 0.05,
+          "unit": "normalized",
+          "domain": "unit",
+          "mechanism": "Error amplitude remaining at K=1",
+          "source": "Specification v0.1 \u00a76.3",
+          "rationale": "Illustrative model assumption; not empirically calibrated"
+        },
+        "diagnosis_scale": {
+          "value": 0.35,
+          "unit": "normalized",
+          "domain": "unit",
+          "mechanism": "Additional amplitude from low K",
+          "source": "Specification v0.1 \u00a76.3",
+          "rationale": "Illustrative model assumption; not empirically calibrated"
+        },
+        "filter_fit_threshold": {
+          "value": 0.3,
+          "unit": "normalized",
+          "domain": "unit",
+          "mechanism": "Strict threshold on diagnosed fit",
+          "source": "Specification v0.1 \u00a76.3",
+          "rationale": "Illustrative model assumption; not empirically calibrated"
+        },
+        "filter_need_threshold": {
+          "value": 0.1,
+          "unit": "normalized",
+          "domain": "unit",
+          "mechanism": "Strict threshold on diagnosed need",
+          "source": "Specification v0.1 \u00a76.3",
+          "rationale": "Illustrative model assumption; not empirically calibrated"
+        },
+        "message_knowledge_weight": {
+          "value": 0.5,
+          "unit": "normalized",
+          "domain": "unit",
+          "mechanism": "Knowledge weight in additive message",
+          "source": "Specification v0.1 \u00a76.4",
+          "rationale": "Illustrative model assumption; not empirically calibrated"
+        },
+        "message_skills_weight": {
+          "value": 0.5,
+          "unit": "normalized",
+          "domain": "unit",
+          "mechanism": "Skills weight in additive message",
+          "source": "Specification v0.1 \u00a76.4",
+          "rationale": "Illustrative model assumption; not empirically calibrated"
+        },
+        "service_error_floor": {
+          "value": 0.02,
+          "unit": "probability",
+          "domain": "unit",
+          "mechanism": "Expected service-error floor",
+          "source": "Specification v0.1 \u00a76.4",
+          "rationale": "Illustrative model assumption; not empirically calibrated"
+        },
+        "service_error_scale": {
+          "value": 0.18,
+          "unit": "probability",
+          "domain": "unit",
+          "mechanism": "Complexity and knowledge contribution",
+          "source": "Specification v0.1 \u00a76.4",
+          "rationale": "Illustrative model assumption; not empirically calibrated"
+        },
+        "minor_error_probability": {
+          "value": 0.75,
+          "unit": "probability",
+          "domain": "unit",
+          "mechanism": "Derives conditional expected loss in promise",
+          "source": "Specification v0.1 \u00a76.6 via 6.4",
+          "rationale": "Illustrative model assumption; not empirically calibrated"
+        },
+        "minor_error_loss": {
+          "value": 0.15,
+          "unit": "proportion",
+          "domain": "unit",
+          "mechanism": "Minor conditional loss",
+          "source": "Specification v0.1 \u00a76.6 via 6.4",
+          "rationale": "Illustrative model assumption; not empirically calibrated"
+        },
+        "major_error_loss": {
+          "value": 0.45,
+          "unit": "proportion",
+          "domain": "unit",
+          "mechanism": "Major conditional loss",
+          "source": "Specification v0.1 \u00a76.6 via 6.4",
+          "rationale": "Illustrative model assumption; not empirically calibrated"
+        },
+        "promise_inflation_eta": {
+          "value": 0.35,
+          "unit": "normalized",
+          "domain": "nonnegative",
+          "mechanism": "Deliberate inflation coefficient",
+          "source": "Specification v0.1 \u00a76.4",
+          "rationale": "Illustrative model assumption; not empirically calibrated"
+        },
+        "purchase_intercept": {
+          "value": -2.0,
+          "unit": "logit",
+          "domain": "finite",
+          "mechanism": "Purchase baseline",
+          "source": "Specification v0.1 \u00a76.5",
+          "rationale": "Illustrative model assumption; not empirically calibrated"
+        },
+        "purchase_fit": {
+          "value": 1.2,
+          "unit": "logit",
+          "domain": "nonnegative",
+          "mechanism": "Diagnosed-fit coefficient",
+          "source": "Specification v0.1 \u00a76.5",
+          "rationale": "Illustrative model assumption; not empirically calibrated"
+        },
+        "purchase_message": {
+          "value": 0.6,
+          "unit": "logit",
+          "domain": "nonnegative",
+          "mechanism": "Message-quality coefficient",
+          "source": "Specification v0.1 \u00a76.5",
+          "rationale": "Illustrative model assumption; not empirically calibrated"
+        },
+        "purchase_persuasion": {
+          "value": 0.8,
+          "unit": "logit",
+          "domain": "nonnegative",
+          "mechanism": "Persuasion coefficient",
+          "source": "Specification v0.1 \u00a76.5",
+          "rationale": "Illustrative model assumption; not empirically calibrated"
+        },
+        "purchase_promise": {
+          "value": 1.2,
+          "unit": "logit",
+          "domain": "nonnegative",
+          "mechanism": "Promised-value coefficient",
+          "source": "Specification v0.1 \u00a76.5",
+          "rationale": "Illustrative model assumption; not empirically calibrated"
+        },
+        "purchase_trust": {
+          "value": 0.6,
+          "unit": "logit",
+          "domain": "nonnegative",
+          "mechanism": "Start-of-month trust coefficient",
+          "source": "Specification v0.1 \u00a76.5",
+          "rationale": "Illustrative model assumption; not empirically calibrated"
+        },
+        "purchase_reputation": {
+          "value": 0.4,
+          "unit": "logit",
+          "domain": "nonnegative",
+          "mechanism": "Start-of-month reputation coefficient",
+          "source": "Specification v0.1 \u00a76.5",
+          "rationale": "Illustrative model assumption; not empirically calibrated"
+        },
+        "purchase_price_penalty": {
+          "value": 1.0,
+          "unit": "logit",
+          "domain": "nonnegative",
+          "mechanism": "Price-burden coefficient",
+          "source": "Specification v0.1 \u00a76.5",
+          "rationale": "Illustrative model assumption; not empirically calibrated"
+        },
+        "purchase_risk_penalty": {
+          "value": 0.4,
+          "unit": "logit",
+          "domain": "nonnegative",
+          "mechanism": "Risk-sensitivity coefficient",
+          "source": "Specification v0.1 \u00a76.5",
+          "rationale": "Illustrative model assumption; not empirically calibrated"
+        },
+        "memory_satisfaction_weight": {
+          "value": 0.8,
+          "unit": "logit",
+          "domain": "nonnegative",
+          "mechanism": "Previous-buyer satisfaction contribution",
+          "source": "Specification v0.1 \u00a76.5",
+          "rationale": "Illustrative model assumption; not empirically calibrated"
+        },
+        "memory_satisfaction_reference": {
+          "value": 0.5,
+          "unit": "normalized",
+          "domain": "unit",
+          "mechanism": "Neutral reference for purchase memory",
+          "source": "Specification v0.1 \u00a76.5",
+          "rationale": "Illustrative model assumption; not empirically calibrated"
+        },
+        "active_window_months": {
+          "value": 3,
+          "unit": "months",
+          "domain": "integer_positive",
+          "mechanism": "Active relationship at previous month close",
+          "source": "Specification v0.1 \u00a75",
+          "rationale": "Illustrative model assumption; not empirically calibrated"
+        },
+        "time_tolerance": {
+          "value": 1e-09,
+          "unit": "hours",
+          "domain": "tolerance",
+          "mechanism": "Floating-point accounting tolerance",
+          "source": "Specification v0.1 \u00a711/V05",
+          "rationale": "Illustrative model assumption; not empirically calibrated"
+        }
+      }
+    },
+    "m3_parameters": {
+      "delivery_noise_min": {
+        "value": 0.9,
+        "unit": "multiplier",
+        "domain": "nonnegative",
+        "mechanism": "Lower multiplicative delivery factor",
+        "source": "Specification v0.1 \u00a76.6",
+        "rationale": "Illustrative model assumption; not empirically calibrated"
+      },
+      "delivery_noise_span": {
+        "value": 0.2,
+        "unit": "multiplier",
+        "domain": "nonnegative",
+        "mechanism": "Uniform delivery-factor range",
+        "source": "Specification v0.1 \u00a76.6",
+        "rationale": "Illustrative model assumption; not empirically calibrated"
+      },
+      "satisfaction_intercept": {
+        "value": 0.5,
+        "unit": "normalized",
+        "domain": "unit",
+        "mechanism": "Initial satisfaction baseline",
+        "source": "Specification v0.1 \u00a76.7",
+        "rationale": "Illustrative model assumption; not empirically calibrated"
+      },
+      "satisfaction_value_weight": {
+        "value": 0.4,
+        "unit": "normalized",
+        "domain": "nonnegative",
+        "mechanism": "Realized-value contribution",
+        "source": "Specification v0.1 \u00a76.7",
+        "rationale": "Illustrative model assumption; not empirically calibrated"
+      },
+      "satisfaction_shortfall_penalty": {
+        "value": 0.8,
+        "unit": "normalized",
+        "domain": "nonnegative",
+        "mechanism": "Positive promise-gap penalty",
+        "source": "Specification v0.1 \u00a76.7",
+        "rationale": "Illustrative model assumption; not empirically calibrated"
+      },
+      "satisfaction_surplus_bonus": {
+        "value": 0.2,
+        "unit": "normalized",
+        "domain": "nonnegative",
+        "mechanism": "Negative promise-gap contribution",
+        "source": "Specification v0.1 \u00a76.7",
+        "rationale": "Illustrative model assumption; not empirically calibrated"
+      },
+      "satisfaction_price_penalty": {
+        "value": 0.1,
+        "unit": "normalized",
+        "domain": "nonnegative",
+        "mechanism": "Price-burden penalty",
+        "source": "Specification v0.1 \u00a76.7",
+        "rationale": "Illustrative model assumption; not empirically calibrated"
+      },
+      "dissatisfaction_threshold": {
+        "value": 0.4,
+        "unit": "normalized",
+        "domain": "unit",
+        "mechanism": "Strict dissatisfaction threshold",
+        "source": "Specification v0.1 \u00a75 and 6.8",
+        "rationale": "Illustrative model assumption; not empirically calibrated"
+      },
+      "satisfaction_threshold": {
+        "value": 0.6,
+        "unit": "normalized",
+        "domain": "unit",
+        "mechanism": "Inclusive satisfied threshold",
+        "source": "Specification v0.1 \u00a75",
+        "rationale": "Illustrative model assumption; not empirically calibrated"
+      },
+      "followup_probability_base": {
+        "value": 0.2,
+        "unit": "probability",
+        "domain": "unit",
+        "mechanism": "Follow-up probability baseline",
+        "source": "Specification v0.1 \u00a76.8",
+        "rationale": "Illustrative model assumption; not empirically calibrated"
+      },
+      "followup_values_coefficient": {
+        "value": 0.6,
+        "unit": "probability",
+        "domain": "unit",
+        "mechanism": "Values effect on follow-up probability",
+        "source": "Specification v0.1 \u00a76.8",
+        "rationale": "Illustrative model assumption; not empirically calibrated"
+      },
+      "recovery_gap_threshold": {
+        "value": 0.2,
+        "unit": "normalized",
+        "domain": "unit",
+        "mechanism": "Strict gap threshold for recovery eligibility",
+        "source": "Specification v0.1 \u00a76.8",
+        "rationale": "Illustrative model assumption; not empirically calibrated"
+      },
+      "recovery_success_base": {
+        "value": 0.25,
+        "unit": "probability",
+        "domain": "unit",
+        "mechanism": "Recovery success baseline",
+        "source": "Specification v0.1 \u00a76.8",
+        "rationale": "Illustrative model assumption; not empirically calibrated"
+      },
+      "recovery_knowledge_coefficient": {
+        "value": 0.65,
+        "unit": "probability",
+        "domain": "unit",
+        "mechanism": "Knowledge effect on recovery success",
+        "source": "Specification v0.1 \u00a76.8",
+        "rationale": "Illustrative model assumption; not empirically calibrated"
+      },
+      "recovery_satisfaction_cap": {
+        "value": 0.6,
+        "unit": "normalized",
+        "domain": "unit",
+        "mechanism": "Upper satisfaction after recovery",
+        "source": "Specification v0.1 \u00a76.8",
+        "rationale": "Illustrative model assumption; not empirically calibrated"
+      },
+      "recovery_improvement_coefficient": {
+        "value": 0.2,
+        "unit": "normalized",
+        "domain": "unit",
+        "mechanism": "Improvement per unit of knowledge",
+        "source": "Specification v0.1 \u00a76.8",
+        "rationale": "Illustrative model assumption; not empirically calibrated"
+      }
+    }
+  },
+  "m4_parameters": {
+    "wom_enabled": {
+      "value": true,
+      "unit": "boolean",
+      "domain": "boolean",
+      "mechanism": "Enable WOM and its receiver effects",
+      "source": "Specification v0.1 \u00a76.9",
+      "rationale": "Illustrative model assumption; not empirically calibrated"
+    },
+    "episode_message_budget": {
+      "value": 3,
+      "unit": "messages",
+      "domain": "positive_integer",
+      "mechanism": "Maximum messages per purchase episode",
+      "source": "Specification v0.1 \u00a76.9",
+      "rationale": "Illustrative model assumption; not empirically calibrated"
+    },
+    "energy_decay": {
+      "value": 0.8,
+      "unit": "multiplier",
+      "domain": "unit",
+      "mechanism": "Energy retained at every monthly close",
+      "source": "Specification v0.1 \u00a76.9",
+      "rationale": "Illustrative model assumption; not empirically calibrated"
+    },
+    "positive_trust_increment": {
+      "value": 0.1,
+      "unit": "normalized",
+      "domain": "unit",
+      "mechanism": "Trust increase per unit tie weight",
+      "source": "Specification v0.1 \u00a76.9",
+      "rationale": "Illustrative model assumption; not empirically calibrated"
+    },
+    "negative_trust_decrement": {
+      "value": 0.15,
+      "unit": "normalized",
+      "domain": "unit",
+      "mechanism": "Trust decrease per unit tie weight",
+      "source": "Specification v0.1 \u00a76.9",
+      "rationale": "Illustrative model assumption; not empirically calibrated"
+    },
+    "referral_consent_probability": {
+      "value": 0.5,
+      "unit": "probability",
+      "domain": "unit",
+      "mechanism": "Consent for a positive referral",
+      "source": "Specification v0.1 \u00a76.9",
+      "rationale": "Illustrative model assumption; not empirically calibrated"
+    },
+    "reputation_prior_weight": {
+      "value": 10.0,
+      "unit": "evaluations",
+      "domain": "positive",
+      "mechanism": "Weight of initial reputation",
+      "source": "Specification v0.1 \u00a76.10",
+      "rationale": "Illustrative model assumption; not empirically calibrated"
+    },
+    "negative_evaluation_weight": {
+      "value": 1.0,
+      "unit": "multiplier",
+      "domain": "positive",
+      "mechanism": "Weight of dissatisfied evaluations",
+      "source": "Specification v0.1 \u00a76.10",
+      "rationale": "Illustrative model assumption; not empirically calibrated"
+    }
+  }
+}
