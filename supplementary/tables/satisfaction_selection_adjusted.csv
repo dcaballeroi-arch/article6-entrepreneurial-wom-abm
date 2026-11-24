@@ -1,0 +1,15 @@
+model,term,contrast,ci_lo,ci_hi
+unadjusted,K,0.0405,0.0382,0.0429
+unadjusted,S,-0.0358,-0.0387,-0.0329
+unadjusted,V,0.0373,0.036,0.0384
+unadjusted,KS,-0.0035,-0.0058,-0.0008
+unadjusted,KV,0.0102,0.0087,0.0118
+unadjusted,SV,0.0329,0.0309,0.0349
+unadjusted,KSV,0.0036,0.0007,0.0064
+adjusted for true fit & need,K,0.039,0.0367,0.0411
+adjusted for true fit & need,S,-0.0265,-0.0291,-0.0236
+adjusted for true fit & need,V,0.0296,0.0285,0.0305
+adjusted for true fit & need,KS,-0.0041,-0.0065,-0.0017
+adjusted for true fit & need,KV,0.0066,0.0053,0.008
+adjusted for true fit & need,SV,0.0323,0.0305,0.034
+adjusted for true fit & need,KSV,0.0034,0.0007,0.0059

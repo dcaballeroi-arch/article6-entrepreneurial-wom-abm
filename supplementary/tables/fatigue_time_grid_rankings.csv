@@ -1,0 +1,13 @@
+hours,form,top_w1_12_transactions,top_active_customers,top_value_sum,P8_minus_P5_value,P8_minus_P5_active
+20,legacy,P5,P5,P8,3.6,-0.3
+20,off,P5,P5,P8,2.8,-0.6
+20,window1,P5,P5,P8,1.9,-0.4
+20,window3,P5,P5,P8,3.4,-1.1
+40,legacy,P5,P8,P8,11.4,1.2
+40,off,P5,P5,P8,9.3,-1.4
+40,window1,P5,P5,P8,10.3,-1.4
+40,window3,P5,P8,P8,13.4,1.0
+80,legacy,P5,P8,P8,11.4,1.3
+80,off,P5,P8,P8,22.6,2.8
+80,window1,P5,P8,P8,20.7,2.8
+80,window3,P5,P8,P8,15.9,2.2
