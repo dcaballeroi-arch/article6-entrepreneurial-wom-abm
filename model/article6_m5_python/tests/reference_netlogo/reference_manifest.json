@@ -1,0 +1,12 @@
+{
+  "source": "Verified M1 NetLogo 6.4.0 / module 0.1.0, replication 1",
+  "source_drive_file_id": "1dPqVV_V-ooiTVYQuI5BVjHHnW5PmNfqG",
+  "files": {
+    "market_initial.csv": "c33b795a5b7459158fdf81fbce236811814b7870886a572585b148c47148f306",
+    "network_edges.csv": "ad07f3ba5b288e763d5ec2fd673c95583867aabfca21a1ced6a12e131fc1b56e",
+    "agenda.csv": "65da45587ed191742f52088b85d3d8926858f5f5d6f6fc5411ea6bedc21e9b0d",
+    "behavior_draws.csv": "927dda8c20d9cce292dae1a5cb55ef671996aeba803fb52fd00fa36f236f098f",
+    "metrics.csv": "68faf4d1445135685b4fb1a16a249cf149f70a8dc16a9204d53cbe0c0915f9fb",
+    "configuration.json": "78064eb679cd1bdc6a70a5e63ca86be0556ff9b265ee8cff5d66aef2997f8665"
+  }
+}
