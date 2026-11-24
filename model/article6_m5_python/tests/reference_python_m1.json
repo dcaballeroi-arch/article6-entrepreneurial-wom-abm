@@ -1,0 +1,9 @@
+{
+  "source": "M1 Python 0.2.0 verified baseline, replication 1",
+  "fingerprints": {
+    "market": "873b055208ca3238de1c83e50f4834a2ef6611b9d8ebf928f39fcbd9308f936f",
+    "network": "c74c47a20a6299a8ece6a6103d5ecc86ff6f3c5776c000ebe87a92087163a029",
+    "agenda": "12cec2a78ee28249968a43f291670030172ff0b664ca47a8ca320461f1c4dc5e",
+    "behavior": "6ffc8e36c45dbd57999cf9b72fe007f7a3478a65623202bda414fce4d75959ee"
+  }
+}
