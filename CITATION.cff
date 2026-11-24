@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this model or data, please cite the article and this software."
+title: "Knowledge, Skills, and Values in an Agent-Based Model of Entrepreneurial Word of Mouth: code and data"
+version: "1.1.0"
+date-released: 2026-11-24
+license: MIT
+authors:
+  - family-names: "Caballero Iglesia"
+    given-names: "Dainer Armando"
+    orcid: "https://orcid.org/0009-0002-2666-4254"
+    affiliation: "Universidad Nacional de Colombia"
+  - family-names: "Osorio"
+    given-names: "Carlos"
+    orcid: "https://orcid.org/0000-0002-5562-3868"
+    affiliation: "Tecnológico de Monterrey"
+  - family-names: "Pareti"
+    given-names: "Stefania"
+    orcid: "https://orcid.org/0000-0003-0515-5389"
+    affiliation: "Universidad del Desarrollo"
