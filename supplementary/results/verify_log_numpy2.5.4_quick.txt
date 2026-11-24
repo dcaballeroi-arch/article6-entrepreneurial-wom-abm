@@ -1,0 +1,14 @@
+base checked 376 values, differences 0 [7s]
+wom_off checked 376 values, differences 0 [13s]
+wom_off_rep_off checked 376 values, differences 0 [20s]
+no_inflation checked 376 values, differences 0 [27s]
+no_recovery_K checked 376 values, differences 0 [34s]
+no_followup_V checked 376 values, differences 0 [41s]
+K_off_delivery checked 376 values, differences 0 [48s]
+K_off_diagnosis checked 376 values, differences 0 [55s]
+K_off_message checked 376 values, differences 0 [61s]
+fatigue_grid checked 384 values, differences 0 [98s]
+isocost checked 108 values, differences 0 [109s]
+
+TOTAL values compared: 3876 | differences: 0
+RESULT: PASS (identical)
