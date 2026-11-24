@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "checks": [
+    "Seven known coefficients of a full 2^3 polynomial recovered exactly",
+    "Known bootstrap mean",
+    "Wilson intervals at zero and all events",
+    "Relaxed satisfaction and reputation thresholds activate known synthetic cases",
+    "Threshold classification leaves trajectories unchanged"
+  ],
+  "script_sha256": "1762bd2082327d6a2ce6280ec9f5005b66aa2e8dc1be7a7813fb4163c9779b51"
+}

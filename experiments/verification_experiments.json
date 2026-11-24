@@ -1,0 +1,54 @@
+{
+  "status": "passed",
+  "checks": [
+    "All 66 frozen release files and exact runtime versions match",
+    "All 800 main configurations equal the original planned experiment",
+    "Sensitivity changes only hours/fatigue/identity; 48 cells share input fingerprints",
+    {
+      "case": "T20_F30_P1_r201",
+      "export_policy": "full",
+      "all_retained_csv_equal_original": true,
+      "transactions": "75",
+      "independent_audit": {
+        "status": "passed",
+        "months": 60,
+        "transactions": 75,
+        "pending_61": 3,
+        "months_with_capacity_blocks": 36
+      }
+    },
+    {
+      "case": "T80_F00_P8_r201",
+      "export_policy": "reconstructible",
+      "all_retained_csv_equal_original": true,
+      "transactions": "480",
+      "independent_audit": {
+        "status": "passed",
+        "months": 60,
+        "transactions": 480,
+        "pending_61": 12,
+        "months_with_capacity_blocks": 0
+      }
+    },
+    {
+      "case": "reference_C050_P8_r1001",
+      "export_policy": "reconstructible",
+      "all_retained_csv_equal_original": true,
+      "transactions": "176",
+      "independent_audit": {
+        "status": "passed",
+        "months": 60,
+        "transactions": 176,
+        "pending_61": 4,
+        "months_with_capacity_blocks": 0
+      }
+    }
+  ],
+  "runner_sha256": "d2f60a4e11db334940fd4a0d120f1b8a0093fc01a86ccaa99f0e52b417b3d90b",
+  "verification_script_sha256": "b4919e8c4d9df01e89269004207cd6942f03c9399ea4acbab3d5e044b25fc5ef",
+  "runtime": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "networkx": "3.5"
+  }
+}
